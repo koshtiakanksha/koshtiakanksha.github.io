@@ -1,42 +1,94 @@
-# koshtiakanksha.github.io
+# Akanksha Koshti — Portfolio
 
-## About
+A modern, animated, and accessible personal portfolio for **Akanksha Koshti** —
+data science, machine learning, computer vision, and NLP. Built as a single
+content source with a personalized entry experience that re-orders and
+highlights work for different visitors (recruiters by role, technical
+collaborators, or everyone).
 
-This repository contains the source code for my personal portfolio website, showcasing my projects, skills, and professional journey. The portfolio serves as a central hub for highlighting my expertise in areas like machine learning, data analysis, and software development.
+**Live site:** https://koshtiakanksha.github.io
 
-Visit the live portfolio: [koshtiakanksha.github.io](https://koshtiakanksha.github.io)
+## Tech stack
 
----
+- **[Vite](https://vite.dev/)** + **[React 18](https://react.dev/)** + **TypeScript**
+- **[Tailwind CSS v4](https://tailwindcss.com/)** (via `@tailwindcss/vite`) + custom design tokens
+- **[Framer Motion](https://www.framer.com/motion/)** for entrance/scroll animation (respects `prefers-reduced-motion`)
+- **[lucide-react](https://lucide.dev/)** for iconography
+- Deployed to **GitHub Pages** via GitHub Actions
 
-## Features
+## Architecture
 
-- **Interactive Design**: A clean and modern UI to create an engaging user experience.
-- **Project Showcase**: Highlights key projects with detailed descriptions, links, and visuals.
-- **About Section**: Introduces me and outlines my skills and interests.
-- **Contact Information**: Includes links to my LinkedIn, GitHub, and other professional platforms.
+Content is **not** hardcoded into one HTML file — it lives in typed data modules
+under `src/data/` so it's easy to maintain and extend:
 
----
+```
+src/
+├── data/                 Structured, typed content (the single source of truth)
+│   ├── types.ts          Shared TypeScript interfaces
+│   ├── profile.ts        Name, tagline, summary, social links, résumé
+│   ├── experiences.ts    Research, open-source & teaching roles + consulting
+│   ├── projects.ts       Selected projects (grounded in real repos)
+│   ├── skills.ts         Skill groups
+│   ├── education.ts      Degrees + certifications
+│   ├── achievements.ts   Awards & recognition
+│   ├── writing.ts        Verified Medium articles + curated LinkedIn posts
+│   └── roleViews.ts      Recruiter role personalization config
+├── context/
+│   └── PersonalizationContext.tsx   Visitor mode, role, theme, persistence
+├── lib/
+│   ├── relevance.ts      Re-orders content by active role (never duplicates it)
+│   └── icons.tsx         Brand/social SVG icons
+├── components/           One component per section + shared UI
+└── index.css            Design system (tokens, light/dark, component styles)
+```
 
-## Technologies Used
+### Personalized visitor experience
 
-- **HTML5**: For semantic structure and content.
-- **CSS3**: For styling and responsive design.
-- **JavaScript**: For interactivity and enhanced user experience.
-- **GitHub Pages**: For hosting the portfolio.
+On first visit, an optional overlay lets the visitor choose:
 
----
+- **Recruiter / Hiring Manager** → pick a role (Data Scientist, ML/Applied AI,
+  NLP/LLM, AI Product/SWE, Data/Business Analytics, Technology Consulting).
+  Relevant projects, experience, skills, and achievements float to the top and
+  are flagged.
+- **Technical Collaborator** → leads with projects, skills, and architecture.
+- **Explore Everything** → the full portfolio in its natural order.
 
-## Customization
+The choice is **always skippable and changeable** (via the floating bar or the
+nav controls) and is persisted in `localStorage`. There is a **single content
+source** — views only re-order and re-emphasize, never duplicate.
 
-Feel free to fork this repository and customize it for your own portfolio:
-1. Replace the content in the `index.html`, `style.css`, and `script.js` files with your information.
-2. Update images and icons in the `assets` folder.
-3. Personalize the color scheme in the CSS file.
+## Local development
 
----
+```bash
+npm install
+npm run dev        # http://localhost:5173
+```
 
-## Contributions
+## Build & preview
 
-Contributions are welcome! If you’d like to suggest improvements or add features, feel free to fork the repository and create a pull request.
+```bash
+npm run build      # type-checks then builds to dist/
+npm run preview    # serve the production build locally
+```
 
----
+## Deploying to GitHub Pages
+
+Deployment is automated by `.github/workflows/deploy.yml`:
+
+1. In the repo, go to **Settings → Pages → Build and deployment** and set
+   **Source = "GitHub Actions"**.
+2. Merge to `main`. The workflow builds the app and publishes `dist/` to Pages.
+
+> The previous static site remains the source of truth on `main` until this
+> redesign is merged, so the live site is preserved during review.
+
+## Content & verification notes
+
+Descriptions are written from the **actual** repositories, READMEs, merged pull
+requests, official releases (e.g. `{torchvision}` on CRAN), and verified
+Medium/LinkedIn links — not from the previous portfolio text. Items that need
+the owner's confirmation are marked inline with a `⚑ Needs your confirmation`
+note in the UI (see `verification: "needs-review"` in the data files).
+
+To add a résumé PDF, drop it at `public/Akanksha_Koshti_Resume.pdf` and set
+`resume.available = true` in `src/data/profile.ts`.
