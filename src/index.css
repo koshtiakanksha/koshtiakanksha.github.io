@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  @apply bg-ink-950 text-cream-100 font-sans antialiased;
+  margin: 0;
+}
+
+/* Light theme overrides */
+html.light {
+  color-scheme: light;
+}
+html.light body {
+  @apply bg-cream-50 text-ink-800;
+}
+
+@layer base {
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight;
+  }
+  ::selection {
+    @apply bg-saffron-500/30 text-cream-50;
+  }
+}
+
+@layer components {
+  .section-wrap {
+    @apply mx-auto w-full max-w-content px-5 sm:px-8;
+  }
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.25em] text-saffron-500;
+  }
+  .surface {
+    @apply rounded-2xl border border-white/10 bg-white/[0.03];
+  }
+  html.light .surface {
+    @apply border-ink-800/10 bg-white;
+  }
+  .chip {
+    @apply inline-flex items-center rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-[0.7rem] text-cream-200;
+  }
+  html.light .chip {
+    @apply border-ink-800/10 bg-ink-800/5 text-ink-700;
+  }
+  .link-underline {
+    @apply relative inline-flex items-center gap-1 text-saffron-500 transition-colors hover:text-saffron-400;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(232, 180, 84, 0.35);
+  border-radius: 999px;
+}
+
+/* Focus visibility for keyboard users */
+:focus-visible {
+  outline: 2px solid #e8b454;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.grid-noise {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.06) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+html.light .grid-noise {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(11, 16, 32, 0.06) 1px, transparent 0);
+}
