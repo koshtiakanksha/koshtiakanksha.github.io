@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://koshtiakanksha.github.io/sitemap.xml
