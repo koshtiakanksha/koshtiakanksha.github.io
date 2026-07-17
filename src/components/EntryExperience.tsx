@@ -62,8 +62,8 @@ export function EntryExperience() {
               How would you like to explore?
             </h2>
             <p className="entry-sub">
-              This tailors what I show first. You can skip it, change it, or see everything at any time —
-              it never hides content.
+              This just tailors what I show first. You can skip it, change it, or see everything at any
+              time, and it never hides anything.
             </p>
 
             <AnimatePresence mode="wait">
@@ -72,7 +72,7 @@ export function EntryExperience() {
                   <button className="entry-card" onClick={() => setStep("recruiter")}>
                     <span className="entry-card-icon"><Briefcase size={22} /></span>
                     <span className="entry-card-title">Recruiter / Hiring Manager</span>
-                    <span className="entry-card-desc">Pick the role you're hiring for — I'll lead with the most relevant work.</span>
+                    <span className="entry-card-desc">Pick the role you're hiring for and I'll lead with the most relevant work.</span>
                   </button>
                   <button className="entry-card" onClick={chooseCollaborator}>
                     <span className="entry-card-icon"><Code2 size={22} /></span>
@@ -104,7 +104,7 @@ export function EntryExperience() {
             </AnimatePresence>
 
             <button className="entry-skip" onClick={exploreEverything}>
-              Skip — just show me everything
+              Skip and just show me everything
             </button>
           </motion.div>
         </motion.div>

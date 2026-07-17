@@ -1,9 +1,11 @@
+import { useState } from "react";
 import { ArrowUpRight, Sparkles } from "lucide-react";
 import { experiences } from "../data/experiences";
 import { usePersonalization } from "../context/PersonalizationContext";
 import { isRelevant, prioritize } from "../lib/relevance";
 import { SectionHeader } from "./SectionHeader";
 import { Reveal } from "./Reveal";
+import { asset } from "../lib/asset";
 import type { Experience } from "../data/types";
 
 export function ExperienceSection() {
@@ -18,8 +20,8 @@ export function ExperienceSection() {
       <div className="container">
         <SectionHeader
           eyebrow="Experience"
-          title="Where I've done the work"
-          lead="Roles, organizations, responsibilities, collaboration, and impact — research, open source, and teaching."
+          title="Where I've actually done the work"
+          lead="The roles that shaped how I build: research, open source, and teaching. This is where torchvision and the veterinary curriculum work live, because they're jobs I held, not side projects."
         />
         <ol className="timeline">
           {items.map((exp, i) => (
@@ -41,6 +43,8 @@ export function ExperienceItem({
   index: number;
 }) {
   const relevant = isRelevant(exp, role);
+  const [imgFailed, setImgFailed] = useState(false);
+  const showImage = Boolean(exp.image) && !imgFailed;
   return (
     <Reveal as="li" delay={index * 0.05} className={`timeline-item ${relevant ? "timeline-item--relevant" : ""}`}>
       <div className="timeline-marker" aria-hidden>
@@ -48,12 +52,24 @@ export function ExperienceItem({
       </div>
       <div className="timeline-content card">
         <div className="timeline-top">
-          <div>
-            <h3 className="timeline-role">{exp.role}</h3>
-            <p className="timeline-org">{exp.organization}</p>
+          <div className="timeline-headline">
+            {showImage && (
+              <span className="timeline-media" aria-hidden>
+                <img
+                  src={asset(exp.image!)}
+                  alt={exp.imageAlt || exp.organization}
+                  loading="lazy"
+                  onError={() => setImgFailed(true)}
+                />
+              </span>
+            )}
+            <div>
+              <h3 className="timeline-role">{exp.role}</h3>
+              <p className="timeline-org">{exp.organization}</p>
+            </div>
           </div>
           <div className="timeline-meta">
-            <span className="timeline-period mono">{exp.start} — {exp.end}</span>
+            <span className="timeline-period mono">{exp.start} to {exp.end}</span>
             {exp.location && <span className="timeline-loc">{exp.location}</span>}
           </div>
         </div>

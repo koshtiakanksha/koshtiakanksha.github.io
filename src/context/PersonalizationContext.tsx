@@ -56,10 +56,13 @@ function loadPersisted(): Persisted {
 }
 
 function loadTheme(): Theme {
-  if (typeof window === "undefined") return "light";
+  // Dark is the intended default look. We still respect a returning visitor's
+  // saved choice, but new visitors (and those without a preference) get dark.
+  if (typeof window === "undefined") return "dark";
   const stored = window.localStorage.getItem(THEME_KEY);
   if (stored === "light" || stored === "dark") return stored;
-  return window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  const prefersLight = window.matchMedia?.("(prefers-color-scheme: light)").matches;
+  return prefersLight ? "light" : "dark";
 }
 
 export function PersonalizationProvider({ children }: { children: ReactNode }) {

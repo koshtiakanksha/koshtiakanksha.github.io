@@ -3,9 +3,9 @@ import type { Certification, EducationEntry } from "./types";
 export const education: EducationEntry[] = [
   {
     id: "isu",
-    degree: "Dual Master's — MSIS + MBA",
+    degree: "Dual Master's: MSIS + MBA",
     field: "Management Information Systems & Business Administration",
-    institution: "Iowa State University — Ivy College of Business",
+    institution: "Iowa State University, Ivy College of Business",
     location: "Ames, Iowa, USA",
     period: "2024 – 2027",
     score: "GPA 3.87 / 4.00",

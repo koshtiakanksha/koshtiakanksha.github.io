@@ -6,7 +6,7 @@ interface RevealProps {
   delay?: number;
   y?: number;
   className?: string;
-  as?: "div" | "li" | "section" | "article";
+  as?: "div" | "li" | "section" | "article" | "figure";
 }
 
 /** Scroll-triggered entrance animation that respects reduced-motion. */

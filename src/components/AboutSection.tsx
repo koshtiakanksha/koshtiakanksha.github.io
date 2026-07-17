@@ -19,15 +19,15 @@ export function AboutSection() {
             <p>{profile.summary}</p>
             <p>
               I'm most at home where research rigor meets shipped software: porting model architectures
-              weight-by-weight, wiring up forecasting and anomaly-detection pipelines, and designing
-              interfaces that make the result legible to the people who need it. My background in
-              statistics keeps me honest about uncertainty; my MBA work keeps me focused on the decision
-              the data is meant to support.
+              weight by weight, wiring up forecasting and anomaly-detection pipelines, and designing
+              interfaces that make the result make sense to the people who actually need it. My
+              statistics background keeps me honest about uncertainty. My MBA side keeps me focused on
+              the decision the data is supposed to support.
             </p>
             <p>
-              Outside of code, I write about what I build, mentor newcomers to open source, and compete
-              in graduate case competitions — the same loop of learning fast, shipping, and explaining
-              clearly.
+              Away from the keyboard, I write about what I build, help newcomers find their footing in
+              open source, and compete in graduate case competitions. It's all the same loop, really:
+              learn fast, ship, and explain it clearly.
             </p>
           </Reveal>
         </div>

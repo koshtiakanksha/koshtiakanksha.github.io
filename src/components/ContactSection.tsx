@@ -12,8 +12,8 @@ export function ContactSection() {
           <p className="eyebrow">Contact</p>
           <h2 className="contact-title">Let's build something worth shipping.</h2>
           <p className="contact-lead">
-            {profile.availability}. Whether you're hiring, collaborating on open source, or want to talk
-            through a problem — I'd love to hear from you.
+            {profile.availability}. Whether you're hiring, want to collaborate on open source, or just
+            want to talk through a gnarly problem, I'd genuinely love to hear from you.
           </p>
 
           <div className="contact-actions">
