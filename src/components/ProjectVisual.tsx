@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type { Project } from "../data/types";
 import { asset } from "../lib/asset";
 
@@ -18,11 +19,20 @@ const accentColors: Record<Project["accent"], [string, string]> = {
 export function ProjectVisual({ project }: { project: Project }) {
   const [c1, c2] = accentColors[project.accent];
   const gid = `pv-${project.id}`;
+  // If an image is declared but the file isn't in /public yet, fall back to the
+  // generated visual instead of showing a broken image.
+  const [imgFailed, setImgFailed] = useState(false);
 
-  if (project.image) {
+  if (project.image && !imgFailed) {
     return (
       <div className="pv" style={{ background: `linear-gradient(135deg, ${c1}22, ${c2}18)` }}>
-        <img className="pv-img" src={asset(project.image)} alt={`${project.name} preview`} loading="lazy" />
+        <img
+          className="pv-img"
+          src={asset(project.image)}
+          alt={`${project.name} preview`}
+          loading="lazy"
+          onError={() => setImgFailed(true)}
+        />
       </div>
     );
   }
@@ -66,33 +76,6 @@ function Variant({ project, gid, c1, c2 }: { project: Project; gid: string; c1: 
           <path d="M186 110 l4 4 l8 -9" stroke="#fff" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
           <rect x="230" y="95" width="110" height="10" rx="5" fill={c1} opacity="0.3" />
           <rect x="230" y="115" width="80" height="10" rx="5" fill={c1} opacity="0.2" />
-        </g>
-      );
-    case "torchvision-r":
-      return (
-        <g>
-          {[0, 1, 2].map((r) =>
-            [0, 1, 2, 3].map((col) => (
-              <rect key={`${r}-${col}`} x={40 + col * 82} y={40 + r * 50} width="64" height="34" rx="6" fill={`url(#${gid})`} opacity={0.18 + (r + col) * 0.05} />
-            )),
-          )}
-          <rect x="40" y="40" width="64" height="34" rx="6" fill="none" stroke={c2} strokeWidth="2.5" />
-          <text x="200" y="205" textAnchor="middle" fontSize="12" fill={c1} fontFamily="monospace" opacity="0.8">datasets · models · CRAN</text>
-        </g>
-      );
-    case "curriculum-mapping":
-      return (
-        <g>
-          <circle cx="200" cy="110" r="22" fill={`url(#${gid})`} />
-          {[
-            [80, 55], [320, 55], [70, 165], [330, 165], [200, 40],
-          ].map(([x, y], i) => (
-            <g key={i}>
-              <line x1="200" y1="110" x2={x} y2={y} stroke={c1} strokeWidth="1.5" opacity="0.5" />
-              <circle cx={x} cy={y} r="11" fill={c2} opacity="0.85" />
-            </g>
-          ))}
-          <text x="200" y="114" textAnchor="middle" fontSize="11" fill="#fff" fontFamily="monospace">NLP</text>
         </g>
       );
     case "qtl-nlp":

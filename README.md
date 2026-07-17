@@ -92,3 +92,43 @@ note in the UI (see `verification: "needs-review"` in the data files).
 
 To add a résumé PDF, drop it at `public/Akanksha_Koshti_Resume.pdf` and set
 `resume.available = true` in `src/data/profile.ts`.
+
+## Personalize it: images & content to add
+
+Everything below is **optional and safe** — until you add a file, the site
+falls back to a tasteful generated visual (project cards), a monogram (hero),
+or simply hides the image (experience/awards/testimonials). Nothing ever looks
+broken. Drop images into `public/…` using the exact filenames and they appear
+automatically.
+
+| What | Where to drop it | Recommended size | Then do this |
+| --- | --- | --- | --- |
+| **Your portrait** (hero) | `public/me/portrait.jpg` | **800 × 1000 px** (4:5 portrait) | set `portrait.available = true` in `src/data/profile.ts` |
+| **Project images** | `public/projects/<id>.jpg` | **1200 × 600 px** (2:1) | nothing — the id already points here |
+| **Experience logos/photos** | `public/experience/<id>.jpg` | **400 × 400 px** (square) | nothing |
+| **Award proof** (badges/photos) | `public/awards/<id>.jpg` | **800 × 420 px** (~2:1) | nothing |
+| **Testimonial avatars** (optional) | `public/testimonials/<id>.jpg` | **200 × 200 px** (square) | nothing |
+
+**Project ids** (for `public/projects/<id>.jpg`): `nudge`, `clickpath-ai`,
+`fire-gap-tracker`, `emergency-app`, `portfolio-roast`, `anime-dcgan`,
+`facial-recognition`. (`accessible-ai` and `qtl-nlp` already have real
+screenshots.)
+
+**Experience ids** (for `public/experience/<id>.jpg`): `isu-vetmed`,
+`gsoc-2025`, `isu-ta`, `fluxient`, `actors`.
+
+**Award ids** (for `public/awards/<id>.jpg`): `gsoc-selected`, `cran-release`,
+`supply-chain-1st`, `actors-2nd`, `case-competitions`.
+
+**Testimonial ids** (for optional `public/testimonials/<id>.jpg`):
+`mentor-gsoc`, `professor-research`, `mba-teammate`.
+
+### Text to make real
+
+- **Personality traits** — `traits` in `src/data/profile.ts` are placeholders.
+  Replace the five `label` + `detail` lines with your real personality-test
+  results and set `traitsVerified = true`.
+- **Testimonials** — `src/data/testimonials.ts` holds three placeholder quotes.
+  Paste in real lines from letters of recommendation / LinkedIn recommendations,
+  add `author`, `role`, `org`, an optional `link`, and set
+  `verification: "verified"`.

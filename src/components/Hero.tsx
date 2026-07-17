@@ -1,16 +1,10 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, MapPin, Sparkles } from "lucide-react";
-import { profile, socials } from "../data/profile";
+import { profile, socials, traits } from "../data/profile";
 import { usePersonalization } from "../context/PersonalizationContext";
 import { roleViewMap } from "../data/roleViews";
 import { socialIcon } from "../lib/icons";
 import { HeroVisual } from "./HeroVisual";
-
-const stats = [
-  { value: "12+", label: "Merged PRs to R {torchvision}" },
-  { value: "v0.7.0", label: "Shipped on CRAN" },
-  { value: "MSIS + MBA", label: "Iowa State University" },
-];
 
 export function Hero() {
   const { role, mode } = usePersonalization();
@@ -47,7 +41,7 @@ export function Hero() {
           </motion.p>
 
           <motion.h1 className="hero-name" {...item}>
-            {profile.name}
+            Hi, I'm <span className="hero-name-accent">{profile.shortName}</span>.
           </motion.h1>
 
           <motion.p className="hero-roles" {...item}>
@@ -71,15 +65,15 @@ export function Hero() {
           )}
           {mode === "collaborator" && (
             <motion.p className="hero-personal-note" {...item}>
-              <Sparkles size={14} /> Collaborator view — leading with code &amp; architecture.
+              <Sparkles size={14} /> Collaborator view, leading with code &amp; architecture.
             </motion.p>
           )}
 
           <motion.div className="hero-actions" {...item}>
-            <a href="#projects" className="btn btn-accent">
-              View selected work <ArrowUpRight size={18} />
+            <a href="#experience" className="btn btn-accent">
+              See my work <ArrowUpRight size={18} />
             </a>
-            <a href="#contact" className="btn btn-ghost">Get in touch</a>
+            <a href="#contact" className="btn btn-ghost">Say hello</a>
           </motion.div>
 
           <motion.div className="hero-meta" {...item}>
@@ -115,13 +109,16 @@ export function Hero() {
         </motion.div>
       </div>
 
-      <div className="hero-stats container">
-        {stats.map((s) => (
-          <div key={s.label} className="hero-stat">
-            <span className="hero-stat-value text-gradient">{s.value}</span>
-            <span className="hero-stat-label">{s.label}</span>
-          </div>
-        ))}
+      <div className="hero-traits container">
+        <p className="hero-traits-label mono">A few things that describe how I work</p>
+        <div className="hero-traits-row">
+          {traits.map((t) => (
+            <div key={t.label} className="hero-trait">
+              <span className="hero-trait-label text-gradient">{t.label}</span>
+              <span className="hero-trait-detail">{t.detail}</span>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

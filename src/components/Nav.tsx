@@ -3,10 +3,10 @@ import { Menu, Moon, Sun, SlidersHorizontal, X } from "lucide-react";
 import { usePersonalization } from "../context/PersonalizationContext";
 
 const links = [
-  { id: "projects", label: "Projects" },
   { id: "experience", label: "Experience" },
+  { id: "projects", label: "Projects" },
   { id: "skills", label: "Skills" },
-  { id: "writing", label: "Writing" },
+  { id: "testimonials", label: "Kind Words" },
   { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
 ];
@@ -26,7 +26,7 @@ export function Nav() {
   return (
     <header className={`nav ${scrolled ? "nav--scrolled" : ""}`}>
       <div className="container nav-inner">
-        <a href="#top" className="nav-logo" aria-label="Akanksha Koshti — home">
+        <a href="#top" className="nav-logo" aria-label="Akanksha Koshti, home">
           <span className="nav-logo-mark">AK</span>
           <span className="nav-logo-text">Akanksha Koshti</span>
         </a>

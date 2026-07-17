@@ -21,8 +21,8 @@ export function ProjectsSection() {
       <div className="container">
         <SectionHeader
           eyebrow="Selected Work"
-          title="Projects I've built, shipped, and researched"
-          lead="A curated set — described from what's actually implemented in each repository, not from marketing copy. Live demos and source are linked where available."
+          title="Things I've built because I wanted them to exist"
+          lead="A curated set, described from what's actually in each repo rather than marketing copy. Live demos and source are linked wherever they exist."
         />
 
         <div className="project-grid">

@@ -9,26 +9,30 @@ import { ConsultingSection } from "./components/ConsultingSection";
 import { SkillsSection } from "./components/SkillsSection";
 import { EducationSection } from "./components/EducationSection";
 import { AchievementsSection } from "./components/AchievementsSection";
+import { TestimonialsSection } from "./components/TestimonialsSection";
 import { WritingSection } from "./components/WritingSection";
 import { AboutSection } from "./components/AboutSection";
 import { ContactSection } from "./components/ContactSection";
 import { usePersonalization } from "./context/PersonalizationContext";
 import { roleViewMap } from "./data/roleViews";
 
-const sectionComponents: Record<string, () => JSX.Element> = {
-  projects: ProjectsSection,
+const sectionComponents: Record<string, () => JSX.Element | null> = {
   experience: ExperienceSection,
+  projects: ProjectsSection,
   skills: SkillsSection,
   achievements: AchievementsSection,
+  testimonials: TestimonialsSection,
   writing: WritingSection,
   education: EducationSection,
 };
 
+// Experience leads by default, then the projects she's built.
 const NATURAL_ORDER = [
-  "projects",
   "experience",
+  "projects",
   "skills",
   "achievements",
+  "testimonials",
   "writing",
   "education",
 ] as const;
@@ -46,7 +50,7 @@ function useSectionOrder(): string[] {
       const priority = roleViewMap[role].sectionOrder.filter((s) => s in sectionComponents);
       order = [...priority, ...NATURAL_ORDER.filter((s) => !priority.includes(s))];
     } else if (mode === "collaborator") {
-      order = ["projects", "skills", "experience", "achievements", "writing", "education"];
+      order = ["experience", "projects", "skills", "achievements", "testimonials", "writing", "education"];
     } else {
       order = [...NATURAL_ORDER];
     }
@@ -59,7 +63,7 @@ export function App() {
 
   return (
     <>
-      <a href="#projects" className="skip-link">Skip to content</a>
+      <a href="#experience" className="skip-link">Skip to content</a>
       <EntryExperience />
       <Nav />
       <main id="main">

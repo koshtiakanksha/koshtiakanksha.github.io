@@ -31,6 +31,19 @@
     />
   </head>
   <body>
+    <script>
+      // Set the theme before first paint to avoid a flash. Dark is the default.
+      (function () {
+        try {
+          var stored = localStorage.getItem("ak-portfolio-theme-v1");
+          var prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+          var theme = stored === "light" || stored === "dark" ? stored : prefersLight ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

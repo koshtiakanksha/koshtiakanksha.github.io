@@ -16,7 +16,7 @@ export const articles: Article[] = [
   },
   {
     id: "gsoc-rf100",
-    title: "From Proposal to Production — Part 9: RF100 in R",
+    title: "From Proposal to Production, Part 9: RF100 in R",
     subtitle: "Diverse real-world datasets for vision research.",
     date: "Aug 2025",
     href: "https://medium.com/@koshtiakanksha12/from-proposal-to-production-my-gsoc-journey-with-torchvision-r-d4301a825e15",
@@ -25,7 +25,7 @@ export const articles: Article[] = [
   },
   {
     id: "gsoc-efficientnet",
-    title: "From Proposal to Production — Part 6: Building EfficientNet in R",
+    title: "From Proposal to Production, Part 6: Building EfficientNet in R",
     subtitle: "Challenges, weight conversions, and confidence.",
     date: "Jul 2025",
     href: "https://medium.com/@koshtiakanksha12/from-proposal-to-production-my-gsoc-journey-with-torchvision-r-36e4ac031794",
@@ -34,7 +34,7 @@ export const articles: Article[] = [
   },
   {
     id: "gsoc-coco",
-    title: "From Proposal to Production — Part 4: Adding COCO to torchvision R",
+    title: "From Proposal to Production, Part 4: Adding COCO to torchvision R",
     subtitle: "Parsing, structuring, and debugging a complex dataset.",
     date: "Jul 2025",
     href: "https://medium.com/@koshtiakanksha12/from-proposal-to-production-my-gsoc-journey-with-torchvision-r-e9dbb3fdd98e",

@@ -26,6 +26,13 @@ export interface Experience {
   focus: RoleId[];
   verification: Verification;
   reviewNote?: string;
+  /**
+   * Optional proof/context image (logo, screenshot, or photo) shown alongside
+   * the role. Path is relative to /public, e.g. "experience/gsoc.png".
+   */
+  image?: string;
+  /** Short alt text for the image. */
+  imageAlt?: string;
 }
 
 export interface Project {
@@ -79,6 +86,33 @@ export interface Achievement {
   link?: LinkRef;
   focus: RoleId[];
   verification: Verification;
+  /** Optional proof image (badge, certificate, or event photo), relative to /public. */
+  image?: string;
+  imageAlt?: string;
+}
+
+export interface Testimonial {
+  id: string;
+  /** The quote itself. */
+  quote: string;
+  /** Who said it. */
+  author: string;
+  /** Their role / relationship to Akanksha. */
+  role: string;
+  /** Optional org for context. */
+  org?: string;
+  /** Optional avatar image, relative to /public, e.g. "testimonials/name.jpg". */
+  avatar?: string;
+  /** Optional link to the source (LinkedIn recommendation, letter, etc.). */
+  link?: LinkRef;
+  verification: Verification;
+}
+
+export interface Trait {
+  /** e.g. "Strategic" */
+  label: string;
+  /** One short line expanding on what it means for how she works. */
+  detail: string;
 }
 
 export interface Certification {

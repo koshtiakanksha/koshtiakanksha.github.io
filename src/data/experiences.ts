@@ -4,29 +4,37 @@ import type { Experience } from "./types";
  * Experience is grounded in verified sources: Akanksha's LinkedIn profile,
  * merged pull requests on mlverse/torchvision, the {torchvision} CRAN release,
  * her Medium write-ups, and the Ivy College of Business MBA program record.
- * Descriptions here focus on role, organization, responsibilities,
- * collaboration, and impact (project systems live in projects.ts).
+ * Copy is written to sound like a person, not a job posting.
+ *
+ * Each role can carry a small proof image (experience/<id>.jpg): a logo, an
+ * event photo, or a screenshot. If the file isn't there yet the card simply
+ * hides the image, so nothing looks broken. See PR notes for sizes.
  */
 export const experiences: Experience[] = [
   {
     id: "isu-vetmed",
     role: "Graduate Research Assistant",
-    organization: "Iowa State University — College of Veterinary Medicine",
+    organization: "Iowa State University, College of Veterinary Medicine",
     org_short: "Iowa State University",
     location: "Ames, Iowa",
     start: "Nov 2025",
     end: "Present",
     kind: "primary",
     summary:
-      "Applied-NLP researcher on a USDA-funded effort to build an AI-driven curriculum-mapping system for veterinary medical education, working with veterinary educators to make a large teaching curriculum searchable and comparable.",
+      "I'm the applied-NLP researcher on a USDA-funded effort to make a huge veterinary teaching curriculum searchable and comparable. In plain terms: hundreds of hours of lectures, and my job is to help faculty actually see what's taught where.",
     highlights: [
-      "Develop NLP and LLM pipelines that analyze veterinary lecture transcripts to map what is taught across the curriculum.",
-      "Design automated text-summarization and semantic-similarity scoring workflows on Azure-based AI services.",
-      "Collaborate with faculty and researchers in the College of Veterinary Medicine to translate curriculum-mapping needs into reproducible data pipelines.",
+      "Build NLP and LLM pipelines that read veterinary lecture transcripts and map what's taught across the whole curriculum.",
+      "Design automated text-summarization and semantic-similarity workflows on Azure-based AI services.",
+      "Work directly with faculty and researchers to turn fuzzy curriculum-mapping needs into reproducible data pipelines.",
     ],
     skills: ["NLP", "LLMs", "Text Summarization", "Semantic Similarity", "Azure AI", "Python"],
     focus: ["nlp-llm-engineer", "data-scientist", "ml-ai-engineer"],
     verification: "verified",
+    image: "experience/isu-vetmed.jpg",
+    imageAlt: "Iowa State University College of Veterinary Medicine",
+    links: [
+      { label: "ISU College of Veterinary Medicine", href: "https://vetmed.iastate.edu/" },
+    ],
   },
   {
     id: "gsoc-2025",
@@ -38,12 +46,12 @@ export const experiences: Experience[] = [
     end: "Aug 2025",
     kind: "primary",
     summary:
-      "Selected GSoC 2025 developer with the R Project, working within the mlverse team to close the gap between Python and R for deep learning by extending the {torchvision} package. Mentored by Toby Dylan Hocking and Christophe Regouby.",
+      "I spent the summer as a GSoC developer with the R Project, working inside the mlverse team to close the gap between Python and R for deep learning by extending the {torchvision} package. Mentored by Toby Dylan Hocking and Christophe Regouby, and yes, the work shipped to CRAN.",
     highlights: [
-      "Contributed native dataset loaders (Fashion-MNIST, MS COCO detection & captions, Places365, RF100 domains) and model families (EfficientNet, MaxViT, Faster R-CNN, FCN, DeepLabV3) to R {torchvision}.",
-      "Aligned pretrained PyTorch weights to R by matching state-dict keys and validating tensor shapes, and hosted converted weights for seamless loading.",
-      "Focused on consistent APIs, GPU-friendly paths, tests, and documentation; iterated through open code review with maintainers across 12+ merged pull requests.",
-      "Contributions shipped in {torchvision} v0.7.0, released on CRAN.",
+      "Added native dataset loaders (Fashion-MNIST, MS COCO detection and captions, Places365, RF100 domains) and model families (EfficientNet, MaxViT, Faster R-CNN, FCN, DeepLabV3) to R {torchvision}.",
+      "Aligned pretrained PyTorch weights to R by matching state-dict keys and validating tensor shapes, then hosted the converted weights so they load seamlessly.",
+      "Kept the focus on consistent APIs, GPU-friendly paths, tests, and docs, iterating through open code review across 12+ merged pull requests.",
+      "Everything I contributed shipped in {torchvision} v0.7.0, released on CRAN.",
     ],
     skills: ["R", "PyTorch", "Computer Vision", "Open Source", "Deep Learning", "Testing", "Documentation"],
     links: [
@@ -53,25 +61,29 @@ export const experiences: Experience[] = [
     ],
     focus: ["ml-ai-engineer", "ai-product-swe", "data-scientist"],
     verification: "verified",
+    image: "experience/gsoc-2025.jpg",
+    imageAlt: "Google Summer of Code 2025 with the R Project",
   },
   {
     id: "isu-ta",
     role: "Graduate Teaching Assistant",
-    organization: "Iowa State University — Ivy College of Business",
+    organization: "Iowa State University, Ivy College of Business",
     org_short: "Iowa State University",
     location: "Ames, Iowa",
     start: "Aug 2025",
     end: "Present",
     kind: "teaching",
     summary:
-      "Teaching assistant for management information systems courses, supporting instruction, grading, and student feedback across graduate and undergraduate sections.",
+      "I'm a teaching assistant for management information systems courses, which mostly means helping students connect the theory to something they can actually use, and giving feedback I'd have wanted as a student.",
     highlights: [
-      "Support instruction for MIS 5010 (graduate) and assist MIS 3200 and MIS 4350.",
-      "Provide detailed, consistent feedback on assignments connecting theory to practical application.",
+      "Support instruction for MIS 5010 (graduate) and assist with MIS 3200 and MIS 4350.",
+      "Give detailed, consistent feedback that ties concepts back to real, practical application.",
     ],
     skills: ["Teaching", "MIS", "Communication", "Mentoring"],
     focus: ["data-analytics", "tech-consulting"],
     verification: "verified",
+    image: "experience/isu-ta.jpg",
+    imageAlt: "Iowa State University Ivy College of Business",
   },
   {
     id: "fluxient",
@@ -83,16 +95,18 @@ export const experiences: Experience[] = [
     end: "Present",
     kind: "consulting",
     summary:
-      "Business lead for Fluxient, an Iowa State University venture developing a magnetic, non-RFID access-control credential designed to eliminate card-cloning vulnerabilities. Own go-to-market strategy for a hardware-security startup.",
+      "I lead the business side of Fluxient, an Iowa State venture building a magnetic, non-RFID access credential designed to kill card-cloning attacks. I own how a hardware-security startup actually gets to market.",
     highlights: [
-      "Lead go-to-market strategy: market sizing, competitive positioning, pricing, and channel-partner approach.",
-      "Synthesized customer-discovery interviews across 7+ stakeholders in security, facilities, and defense-adjacent industries to define priority verticals and buyer personas.",
-      "Built outreach infrastructure — stakeholder communication templates, a discovery-call playbook, and a CRM-style tracking system.",
-      "Drive partner and customer outreach across the Midwest, targeting healthcare, data-center, and government verticals.",
+      "Own go-to-market strategy: market sizing, competitive positioning, pricing, and how we approach channel partners.",
+      "Pulled together customer-discovery interviews across 7+ stakeholders in security, facilities, and defense-adjacent industries to define priority verticals and buyer personas.",
+      "Built the outreach machinery: communication templates, a discovery-call playbook, and a CRM-style tracking system.",
+      "Drive partner and customer outreach across the Midwest, targeting healthcare, data-center, and government buyers.",
     ],
     skills: ["Go-to-Market", "Customer Discovery", "Market Analysis", "Stakeholder Management", "Hardware Security"],
     focus: ["tech-consulting", "data-analytics"],
     verification: "verified",
+    image: "experience/fluxient.jpg",
+    imageAlt: "Fluxient venture",
   },
   {
     id: "actors",
@@ -104,11 +118,11 @@ export const experiences: Experience[] = [
     end: "2025",
     kind: "consulting",
     summary:
-      "Nonprofit service-learning consulting engagement through the Ivy College of Business MBA program, partnering with Ames Community Theater to automate and improve their volunteer-management system. Team placed 2nd overall.",
+      "A service-learning consulting engagement through the Ivy MBA program, where my team partnered with Ames Community Theater to fix and automate their volunteer-management system. We placed 2nd overall.",
     highlights: [
-      "Partnered with a four-person MBA team to diagnose an operational bottleneck in volunteer management for a long-running community theater.",
+      "Teamed up with a four-person MBA group to diagnose an operational bottleneck in volunteer management for a long-running community theater.",
       "Delivered recommendations to automate and streamline volunteer coordination, presented to faculty and organization judges.",
-      "Recognized with 2nd place overall in the MBA nonprofit consulting showcase.",
+      "Earned 2nd place overall in the MBA nonprofit consulting showcase.",
     ],
     skills: ["Consulting", "Process Automation", "Stakeholder Communication", "Presentation"],
     links: [
@@ -116,7 +130,9 @@ export const experiences: Experience[] = [
     ],
     focus: ["tech-consulting", "data-analytics"],
     verification: "verified",
+    image: "experience/actors.jpg",
+    imageAlt: "Ames Community Theater consulting project",
     reviewNote:
-      "Verified via ISU Ivy College of Business posts and teammate posts (2nd place, volunteer-management automation). Confirm exact title/dates you'd like shown.",
+      "Verified via ISU Ivy College of Business posts and teammate posts (2nd place, volunteer-management automation). Confirm exact title and dates you'd like shown.",
   },
 ];

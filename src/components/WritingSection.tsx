@@ -11,14 +11,14 @@ export function WritingSection() {
       <div className="container">
         <SectionHeader
           eyebrow="Writing & Community"
-          title="Articles and posts"
-          lead="Long-form write-ups on Medium and curated highlights from LinkedIn. All links are verified — nothing is scraped at runtime."
+          title="I like to write about what I build"
+          lead="Long-form write-ups on Medium and a few favorite moments from LinkedIn. Every link is real and verified, nothing is scraped at runtime."
         />
 
         <div className="writing-layout">
           <div className="writing-col">
             <div className="writing-col-head">
-              <MediumIcon width={20} height={20} /> <span>Medium — @koshtiakanksha12</span>
+              <MediumIcon width={20} height={20} /> <span>Medium · @koshtiakanksha12</span>
             </div>
             <div className="writing-list">
               {articles.map((a, i) => (
@@ -32,7 +32,7 @@ export function WritingSection() {
 
           <div className="writing-col">
             <div className="writing-col-head">
-              <LinkedInIcon width={20} height={20} /> <span>LinkedIn — curated posts</span>
+              <LinkedInIcon width={20} height={20} /> <span>LinkedIn · curated posts</span>
             </div>
             <div className="writing-list">
               {linkedInPosts.map((a, i) => (
