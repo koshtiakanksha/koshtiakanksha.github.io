@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import {
-  aboutText, alsoBuilt, awards, certifications, education, experience, hats, heroPhoto,
+  aboutText, awards, certifications, education, experience, hats, heroPhoto,
   lifePhotos, me, projects, quotes, resumeRequestHref, socials,
 } from "../data/content";
 import type { Award, Experience, Photo, Project, Quote } from "../data/content";
