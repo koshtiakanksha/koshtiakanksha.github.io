@@ -366,3 +366,16 @@ footer { margin-top: 90px; padding-top: 22px; border-top: 1px solid var(--line);
 @media (max-width: 520px) {
   .kind-words { padding-left: 18px; padding-right: 18px; }
 }
+
+/* ---------- phone fixes ---------- */
+@media (max-width: 880px) {
+  .exp-demo { grid-column: auto; }
+  .board { height: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 22px 16px; padding: 16px 6px; }
+  .board-item { position: relative; left: auto !important; top: auto !important; width: auto; }
+  .strip-item { max-width: 100%; }
+  .strip-item .polaroid { max-width: 100%; }
+  .strip-item .polaroid img { height: auto; max-height: 240px; max-width: 100%; }
+}
+@media (max-width: 520px) {
+  .contact-big .email { font-size: 26px; }
+}
